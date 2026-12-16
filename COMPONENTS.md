@@ -9,10 +9,11 @@
 | Lilu.kext | 1.7.3 | 启用 | 不限 |
 | NMTrust.kext | 1.0.0 | 启用 | 25.0.0 至 25.99.99 |
 | AMFIPass.kext | 1.4.1 | 停用 | ≥ 20.0.0 |
-| BlueToolFixup.kext | 2.7.3 | 启用 | ≥ 21.0.0 |
-| CpuTopologyRebuild.kext | 2.0.2 | 启用 | 不限 |
-| IntelBTPatcher.kext | 2.5.0 | 启用 | 不限 |
 | IntelBluetoothFirmware.kext | 2.5.0 | 启用 | 不限 |
+| BlueToolFixup.kext | 2.7.3 | 启用 | ≥ 21.0.0 |
+| BTLEAdvFixup.kext | 0.9.13 | 启用 | 25.0.0 至 25.99.99 |
+| CpuTopologyRebuild.kext | 2.0.2 | 启用 | 不限 |
+| IntelBTPatcher.kext | 2.5.0 | 停用 | 不限 |
 | NVMeFix.kext | 1.1.4 | 启用 | ≥ 18.0.0 |
 | RTL812xLucy.kext | 1.1.1 | 启用 | 不限 |
 | RestrictEvents.kext | 1.1.7 | 启用 | 不限 |
@@ -23,7 +24,8 @@
 | UTBDefault.kext | 1.0 | 启用 | 不限 |
 | WhateverGreen.kext | 1.7.2 | 启用 | 不限 |
 | XHCI-unsupported.kext | 0.9.2 | 启用 | 不限 |
-| itlwm.kext | 2.3.0 | 启用 | 不限 |
+| itlwm.kext | 2.3.0 | 停用 | 不限 |
+| ForbiddenItlwm.kext | 0.7.0-beta.4 | 启用 | 25.0.0 至 25.99.99 |
 | NMHDA.kext | 1.0.0 | 停用 | 24.0.0 至 24.99.99 |
 
 ## ACPI
@@ -51,4 +53,4 @@
 
 ## 上游项目
 
-[OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OcBinaryData](https://github.com/acidanthera/OcBinaryData) · [Lilu](https://github.com/acidanthera/Lilu) · [WhateverGreen](https://github.com/acidanthera/WhateverGreen) · [VirtualSMC](https://github.com/acidanthera/VirtualSMC) · [RestrictEvents](https://github.com/acidanthera/RestrictEvents) · [NVMeFix](https://github.com/acidanthera/NVMeFix) · [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) · [itlwm](https://github.com/OpenIntelWireless/itlwm) · [HeliPort](https://github.com/OpenIntelWireless/HeliPort) · [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) · [kext](https://github.com/USBToolBox/kext) · [CpuTopologyRebuild](https://github.com/b00t0x/CpuTopologyRebuild)
+[OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OcBinaryData](https://github.com/acidanthera/OcBinaryData) · [Lilu](https://github.com/acidanthera/Lilu) · [WhateverGreen](https://github.com/acidanthera/WhateverGreen) · [VirtualSMC](https://github.com/acidanthera/VirtualSMC) · [RestrictEvents](https://github.com/acidanthera/RestrictEvents) · [NVMeFix](https://github.com/acidanthera/NVMeFix) · [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) · [itlwm](https://github.com/OpenIntelWireless/itlwm) · [ForbiddenItlwm 与 BTLEAdvFixup](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) · [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) · [kext](https://github.com/USBToolBox/kext) · [CpuTopologyRebuild](https://github.com/b00t0x/CpuTopologyRebuild)

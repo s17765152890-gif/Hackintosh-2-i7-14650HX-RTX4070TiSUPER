@@ -4,7 +4,7 @@
 
 **下载完整 EFI**　选择绿色的 Code 按钮 → Download ZIP · [浏览 EFI](EFI/) · [组件与版本](COMPONENTS.md) · [文件校验表](SHA256SUMS)
 
-这台联想主机使用两块独立的系统盘，macOS 在 MX500 上，Windows 在长江存储 NVMe 上。这里记录 2026 年 12 月 16 日使用的引导配置，方便同平台用户核对硬件、比较配置和排查差异。
+**V2 · 外置 U 盘实测版**　AX201 可通过 macOS 菜单栏连接 Wi-Fi，Finder 与 iPhone 已完成双向隔空投送。本版基于外置启动盘，内置 EFI 和 Windows 引导保持原样。
 
 > **先看显卡依赖。** 本机通过额外安装的 NullMoth 系统组件驱动独显。EFI 内含 NMTrust 和配套引导设置，未包含 macOS 系统卷上的 NVIDIA 驱动。只复制这份 EFI 无法复现下面的 Metal 4 和双屏输出。公开版已清除机器身份，使用前必须填写自己的参数。
 
@@ -19,8 +19,8 @@
 | 独立显卡 | NVIDIA GeForce RTX 4070 Ti SUPER，16 GB | 联想子系统，`10DE:2705`，系统报告 PCIe ×8 |
 | 核显 | Intel 集成显卡 | 本配置使用 `-wegnoigpu`，显示器接独显 |
 | 有线网络 | Realtek RTL8125 系列 2.5GbE | `10EC:8125`，RTL812xLucy |
-| 无线网络 | Intel Wi-Fi 6 AX201 160 MHz | `8086:7A70`，子系统 `8086:0074`，itlwm + HeliPort 1.5.0 |
-| 蓝牙 | Intel USB 蓝牙控制器 | `8087:0026`，IntelBluetoothFirmware、IntelBTPatcher、BlueToolFixup |
+| 无线网络 | Intel Wi-Fi 6 AX201 160 MHz | `8086:7A70`，子系统 `8086:0074`，ForbiddenItlwm 0.7.0-beta.4（Tahoe） |
+| 蓝牙 | Intel USB 蓝牙控制器 | `8087:0026`，IntelBluetoothFirmware、BlueToolFixup、BTLEAdvFixup 0.9.13 |
 | 板载音频 | Realtek ALC897 | NMXAudio 枚举出前后面板模拟音频 |
 | USB 音频 | MV-SILICON KPods SE | 默认输入、输出，48 kHz |
 | 主显示器 | Lenovo Y27q-30 | 2560 × 1440，120 Hz，横屏 |
@@ -42,17 +42,19 @@
 
 ## 实测范围
 
-- **引导**　原配置从 U 盘成功进入 Tahoe。写入 MX500 后重新只读挂载，原版 120 个文件均与 U 盘一致。拔掉 U 盘后的独立冷启动和脱敏版实机启动尚未验证。
+- **引导**　2026 年 12 月 16 日，本机从 U 盘成功启动 Tahoe。公开脱敏副本通过静态检查，未经独立启动验证。
 - **图形**　系统报告 Metal 4，两台显示器同时在线，均为 120 Hz。系统已加载 NVRM、NVRMFB、NVRMAGDC、NVAccel 3.4.1，另装有 NMTrustList 及 NMXAudio 1.0.0。此处仅记录本机环境，不代表其他系统版本或所有图形应用均兼容。
-- **网络与音频**　已确认有线、无线、蓝牙及音频相关驱动加载。未逐项验收网速、AirDrop、接力、模拟音频所有端口、睡眠唤醒和 Apple 服务。
+- **隔空投送**　使用 [Tahoe 发行包](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) 和 `-btleadv`。最初能互相发现，但发送超时。将 Mac 的 Wi-Fi 关闭约 3 秒再打开，联网后从 Mac 发出约 1 MB 的文件，再从 iPhone 回传，两个方向均有成功记录。空闲后及多次重启的稳定性待验证，参见 [上游问题 #45](https://github.com/retropineaple/ForbiddenItlwm/issues/45)。
+- **iPhone 镜像**　本机没有 T2，预配对超时，未实现交互控制。参见 [Apple 系统要求](https://support.apple.com/en-us/120421)。
+- **其他功能**　蓝牙已开启。接力、模拟音频所有端口、睡眠唤醒及外设重连未逐项验收。
 - **USB**　使用 USBToolBox 和 UTBDefault。换主板或外设后，请重新核对端口映射。
 
 ## 使用前
 
 1. 备份自己的 EFI，保留可启动的救援 U 盘。下载后先在测试 U 盘上使用仓库内的 `EFI` 目录，保留 `BOOT` 和 `OC` 两个子目录。避免覆盖 Windows Boot Manager。
-2. 在修改前，从解压后的仓库根目录运行 `shasum -a 256 -c SHA256SUMS`。公开版包含 118 个 EFI 文件，已通过同版本 `ocvalidate` 静态检查。
+2. 在修改前，从解压后的仓库根目录运行 `shasum -a 256 -c SHA256SUMS`。公开版包含 122 个 EFI 文件，已通过同版本 `ocvalidate` 静态检查。
 3. 用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 等工具准备自己的 MacPro7,1 身份。编辑 [config.plist](EFI/OC/config.plist) 中的 `PlatformInfo → Generic`，替换 `SystemSerialNumber`、`MLB`、`SystemUUID` 和 6 字节 `ROM`。这些占位值不可用于登录 Apple 服务。
-4. 核对 ACPI、USB、显卡和网络配置。无线预设已清空，请用 HeliPort 自行连接。此配置保留 DEBUG 日志和本机专用启动参数，`SecureBootModel` 为 `Disabled`，`csr-active-config` 为 `430A0000`，系统安全设置与默认值有差异。先评估是否适合自己的环境。
+4. 核对 ACPI、USB、显卡和网络配置。使用系统 Wi-Fi 菜单连接。保留的 itlwm 和 IntelBTPatcher 已停用，避免分别与 ForbiddenItlwm 和 BTLEAdvFixup 冲突。升级 macOS 前请先核对上游支持的 build，并按上游指引移除蓝牙测试参数。此配置保留 DEBUG 日志和本机专用启动参数，`SecureBootModel` 为 `Disabled`，`csr-active-config` 为 `430A0000`，系统安全设置与默认值有差异。先评估是否适合自己的环境。
 5. 使用 [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) 1.0.9 对应的 `ocvalidate` 重新校验。启动菜单中的 **Remove NVIDIA driver** 是移除驱动的维护操作，正常启动请选系统卷。
 
 ## 发布范围

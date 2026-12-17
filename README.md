@@ -2,9 +2,15 @@
 
 **macOS Tahoe 26.7.3 (25G342) · OpenCore 1.0.9 DEBUG · Intel Core i7-14650HX · RTX 4070 Ti SUPER**
 
-**下载完整 EFI**　选择绿色的 Code 按钮 → Download ZIP · [浏览 EFI](EFI/) · [组件与版本](COMPONENTS.md) · [文件校验表](SHA256SUMS)
+**[下载 V2 完整 EFI（ZIP）](https://github.com/s17765152890-gif/Hackintosh-2-i7-14650HX-RTX4070TiSUPER/releases/download/V2/EFI-V2.zip)**　·　[单独下载 config.plist](https://github.com/s17765152890-gif/Hackintosh-2-i7-14650HX-RTX4070TiSUPER/releases/download/V2/config.plist)　·　[下载校验值](https://github.com/s17765152890-gif/Hackintosh-2-i7-14650HX-RTX4070TiSUPER/releases/download/V2/SHA256SUMS.txt)　·　[V2 发布说明](https://github.com/s17765152890-gif/Hackintosh-2-i7-14650HX-RTX4070TiSUPER/releases/tag/V2)
 
-**V2 · 外置 U 盘实测版**　AX201 可通过 macOS 菜单栏连接 Wi-Fi，Finder 与 iPhone 已完成双向隔空投送。本版基于外置启动盘，内置 EFI 和 Windows 引导保持原样。
+无需登录 GitHub，ZIP 无解压密码。公开版已脱敏，请先阅读[使用前](#使用前)并填入自己的机器身份信息。[浏览 EFI](EFI/) · [组件与版本](COMPONENTS.md) · [文件校验表](SHA256SUMS)
+
+## MX500 内置启动实测
+
+2026 年 12 月 17 日，系统从 MX500 的 OCBOOT 分区启动。AX201 可直接用 macOS 菜单栏连接 Wi-Fi。重启后无需手动重连，Finder 与 iPhone 双向隔空投送成功，回传的 1,081,414 字节文件与原件逐字节一致。原生 iPhone 镜像仍在蓝牙预配对阶段超时。
+
+![MX500 内置 V2 启动验收表，含原生 Wi-Fi、双向 AirDrop、Metal 4、双屏和麦克风实测结果，iPhone 镜像连接失败](docs/images/mx500-v2-checks.png)
 
 > **先看显卡依赖。** 本机通过额外安装的 NullMoth 系统组件驱动独显。EFI 内含 NMTrust 和配套引导设置，未包含 macOS 系统卷上的 NVIDIA 驱动。只复制这份 EFI 无法复现下面的 Metal 4 和双屏输出。公开版已清除机器身份，使用前必须填写自己的参数。
 
@@ -42,17 +48,17 @@
 
 ## 实测范围
 
-- **引导**　2026 年 12 月 16 日，本机从 U 盘成功启动 Tahoe。公开脱敏副本通过静态检查，未经独立启动验证。
+- **引导**　12 月 16 日从 U 盘验证后，将同一套本机配置同步到 MX500。次日通过 OpenCore 启动路径核对了内置 EFI 分区。测试时 U 盘仍连接。公开脱敏副本通过静态检查，未经独立启动验证。
 - **图形**　系统报告 Metal 4，两台显示器同时在线，均为 120 Hz。系统已加载 NVRM、NVRMFB、NVRMAGDC、NVAccel 3.4.1，另装有 NMTrustList 及 NMXAudio 1.0.0。此处仅记录本机环境，不代表其他系统版本或所有图形应用均兼容。
-- **隔空投送**　使用 [Tahoe 发行包](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) 和 `-btleadv`。最初能互相发现，但发送超时。将 Mac 的 Wi-Fi 关闭约 3 秒再打开，联网后从 Mac 发出约 1 MB 的文件，再从 iPhone 回传，两个方向均有成功记录。空闲后及多次重启的稳定性待验证，参见 [上游问题 #45](https://github.com/retropineaple/ForbiddenItlwm/issues/45)。
+- **隔空投送**　使用 [Tahoe 发行包](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) 和 `-btleadv`。早期 U 盘测试中，设备能互相发现，但发送超时。将 Mac 的 Wi-Fi 关闭约 3 秒再打开，联网后从 Mac 发出约 1 MB 的文件，再从 iPhone 回传，两个方向均有成功记录。内置启动后已完成一轮往返，长期空闲和多次重启后的稳定性待验证，参见 [上游问题 #45](https://github.com/retropineaple/ForbiddenItlwm/issues/45)。
 - **iPhone 镜像**　本机没有 T2，预配对超时，未实现交互控制。参见 [Apple 系统要求](https://support.apple.com/en-us/120421)。
-- **其他功能**　蓝牙已开启。接力、模拟音频所有端口、睡眠唤醒及外设重连未逐项验收。
+- **其他功能**　麦克风语音识别正常，蓝牙已开启，D 至 G 盘均已挂载。未逐项验收蓝牙外设重连、磁盘写入、接力、模拟音频端口和睡眠唤醒。
 - **USB**　使用 USBToolBox 和 UTBDefault。换主板或外设后，请重新核对端口映射。
 
 ## 使用前
 
 1. 备份自己的 EFI，保留可启动的救援 U 盘。下载后先在测试 U 盘上使用仓库内的 `EFI` 目录，保留 `BOOT` 和 `OC` 两个子目录。避免覆盖 Windows Boot Manager。
-2. 在修改前，从解压后的仓库根目录运行 `shasum -a 256 -c SHA256SUMS`。公开版包含 122 个 EFI 文件，已通过同版本 `ocvalidate` 静态检查。
+2. 在修改前，在解压后含有 `EFI` 和 `SHA256SUMS` 的目录运行 `shasum -a 256 -c SHA256SUMS`。公开版包含 122 个 EFI 文件，已通过同版本 `ocvalidate` 静态检查。
 3. 用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 等工具准备自己的 MacPro7,1 身份。编辑 [config.plist](EFI/OC/config.plist) 中的 `PlatformInfo → Generic`，替换 `SystemSerialNumber`、`MLB`、`SystemUUID` 和 6 字节 `ROM`。这些占位值不可用于登录 Apple 服务。
 4. 核对 ACPI、USB、显卡和网络配置。使用系统 Wi-Fi 菜单连接。保留的 itlwm 和 IntelBTPatcher 已停用，避免分别与 ForbiddenItlwm 和 BTLEAdvFixup 冲突。升级 macOS 前请先核对上游支持的 build，并按上游指引移除蓝牙测试参数。此配置保留 DEBUG 日志和本机专用启动参数，`SecureBootModel` 为 `Disabled`，`csr-active-config` 为 `430A0000`，系统安全设置与默认值有差异。先评估是否适合自己的环境。
 5. 使用 [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) 1.0.9 对应的 `ocvalidate` 重新校验。启动菜单中的 **Remove NVIDIA driver** 是移除驱动的维护操作，正常启动请选系统卷。

@@ -1,0 +1,7 @@
+--- a/EFI/OC/config.plist
++++ b/EFI/OC/config.plist
+@@ -2552,3 +2552,3 @@
+ 				<key>boot-args</key>
+-				<string>-v debug=0x100 keepsyms=1 ctrsmt=full -ibtcompatbeta revpatch=sbvmm nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth gfxrst=4 -wegnoigpu -btleadv</string>
++				<string>-v debug=0x100 keepsyms=1 ctrsmt=full -ibtcompatbeta revpatch=sbvmm nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth gfxrst=4 -wegnoigpu -btleadv nvfbhidpi=1</string>
+ 				<key>csr-active-config</key>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1056" viewBox="0 0 1280 1056" role="img" aria-labelledby="title desc">
+  <title id="title">同一扇窗口，放在两块 27 英寸屏幕上</title>
+  <desc id="desc">宽 1280 点的窗口在A地的 1440p 屏上占一半，在B地 4K 屏的原生和默认模式下分别占三分之一和三分之二。选用 2560 × 1440 HiDPI 后，它又占一半。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#364ea7"/><stop offset=".46" stop-color="#879cda"/><stop offset=".82" stop-color="#ffc39a"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#80d5dd"/><stop offset="1" stop-color="#21528b"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".65" y2="1">
+      <stop stop-color="#215788"/><stop offset="1" stop-color="#112946"/>
+    </linearGradient>
+    <g id="screen">
+      <rect x="-6" y="-6" width="540" height="309" rx="11" fill="#06111f" stroke="#526784" stroke-width="2"/>
+      <rect width="528" height="297" rx="5" fill="url(#sky)"/>
+      <circle cx="457" cy="68" r="28" fill="#ffedd0"/>
+      <path fill="#f3dae4" opacity=".5" d="M0 85 Q54 77 127 87 L0 87 M364 88 Q448 81 509 89Z M198 38 Q242 33 284 38Z"/>
+      <path fill="#717fc1" d="M0 150 60 133 111 161 190 146 291 178 397 146 419 151 458 124 493 128 528 105V220H0Z"/>
+      <path fill="#3c5695" d="M0 102 Q55 115 123 162 T302 204 L409 177 491 148 528 150V220H0Z"/>
+      <path fill="url(#water)" d="M0 200H528V292Q528 297 523 297H5Q0 297 0 292Z"/>
+      <path stroke="#f0fbff" opacity=".6" stroke-linecap="round" stroke-width="2" d="M27 220h67m-14 9h72m214-12h56m-23 12h44M99 262h30m235 7h42m-189-7h66"/>
+      <path fill="url(#hill)" d="M528 148 Q500 149 466 189 T375 235 Q442 262 528 259Z M0 160 Q23 159 51 180 T117 208 L0 213Z"/>
+      <path fill="#0c233e" d="M0 215 Q40 212 85 249 T259 297H5Q0 297 0 292Z M528 247 Q480 241 437 266 T320 297H523Q528 297 528 292Z"/>
+    </g>
+    <!-- Base width 264 / 528 = 1280 / 2560. All window elements scale together. -->
+    <g id="window">
+      <rect x="-132" y="-76" width="264" height="164" rx="10" fill="#05182e" opacity=".25"/>
+      <rect x="-132" y="-82" width="264" height="164" rx="10" fill="#fbfdff"/>
+      <path d="M-122-82H122Q132-82 132-72V-51H-132V-72Q-132-82-122-82Z" fill="#e2e9f1"/>
+      <circle cx="-115" cy="-66" r="5" fill="#ff6c65"/><circle cx="-99" cy="-66" r="5" fill="#f7b93c"/><circle cx="-83" cy="-66" r="5" fill="#41c58a"/>
+      <text x="-111" y="20" fill="#182d49" font-family="Georgia,serif" font-size="66" font-weight="bold">Aa</text>
+      <path stroke="#4674a7" stroke-linecap="round" stroke-width="7" d="M5-16h99M5 4h75M5 24h91"/>
+      <path stroke="#c4d3e3" stroke-linecap="round" stroke-width="7" d="M-104 47h207M-104 64H45"/>
+    </g>
+  </defs>
+  <rect width="1280" height="1056" rx="24" fill="#0e1a2c"/>
+  <g font-family="Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#f1f6ff">
+    <text x="64" y="74" font-size="42" font-weight="bold">同样是 27 英寸，窗口有多大？</text>
+    <text x="1216" y="72" text-anchor="end" fill="#a9bed9" font-size="24">固定窗口宽度 1280 pt</text>
+    <path stroke="#35455e" stroke-width="2" d="M64 108H1216M640 143V970M64 556H1216"/>
+    <g transform="translate(76 200)">
+      <text y="-38" font-size="28" font-weight="bold">A地 · 2K 原生</text>
+      <text x="528" y="-39" text-anchor="end" font-size="24" fill="#abc6ef">占屏宽 1/2</text>
+      <use xlink:href="#screen"/><use xlink:href="#window" transform="translate(264 148.5)"/>
+      <text y="337" font-size="23" fill="#ceddef">2560 × 1440　熟悉的工作区</text>
+    </g>
+    <g transform="translate(676 200)">
+      <text y="-38" font-size="28" font-weight="bold">B地 · 4K 原生</text>
+      <text x="528" y="-39" text-anchor="end" font-size="24" fill="#ffcc9e">占屏宽 1/3</text>
+      <use xlink:href="#screen"/><use xlink:href="#window" transform="translate(264 148.5) scale(.666667)"/>
+      <text y="337" font-size="23" fill="#ceddef">3840 × 2160　字和窗口都偏小</text>
+    </g>
+    <g transform="translate(76 638)">
+      <text y="-38" font-size="28" font-weight="bold">B地 · 4K 默认 HiDPI</text>
+      <text x="528" y="-39" text-anchor="end" font-size="24" fill="#ffcc9e">占屏宽 2/3</text>
+      <use xlink:href="#screen"/><use xlink:href="#window" transform="translate(264 148.5) scale(1.333333)"/>
+      <text y="337" font-size="23" fill="#ceddef">1920 × 1080　并排放两个窗口太挤</text>
+    </g>
+    <g transform="translate(676 638)">
+      <text y="-38" font-size="28" fill="#6ae5cb" font-weight="bold">B地 · 4K 调整后 HiDPI</text>
+      <text x="528" y="-39" text-anchor="end" font-size="24" fill="#6ae5cb">占屏宽 1/2</text>
+      <use xlink:href="#screen"/><use xlink:href="#window" transform="translate(264 148.5)"/>
+      <rect x="-7" y="-7" width="542" height="311" rx="12" fill="none" stroke="#6ae5cb" stroke-width="4"/>
+      <text y="337" font-size="23" fill="#6ae5cb">2560 × 1440　与A地等宽，仍输出 4K</text>
+    </g>
+    <text x="640" y="1025" text-anchor="middle" fill="#a9bed9" font-size="20">图中数字为界面逻辑尺寸。示意图仅比较大小，不模拟清晰度。</text>
+  </g>
+</svg>
